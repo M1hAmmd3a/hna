@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureVault Pro</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+#landing {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0d1b2a 0%, #1a1a2e 50%, #16213e 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Courier New', monospace;
+  color: #00ff88;
+  padding: 2rem;
+}
+
+.logo-area { text-align: center; margin-bottom: 2rem; }
+.logo-area h1 { font-size: 28px; color: #fff; font-weight: 700; letter-spacing: 2px; }
+.logo-area p { color: #7a8a9a; font-size: 13px; margin-top: 6px; }
+
+.card-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(0,255,136,0.2);
+  border-radius: 16px;
+  padding: 2.5rem 3rem;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+}
+
+.card-box h2 { color: #fff; font-size: 18px; margin-bottom: 0.5rem; }
+.card-box p { color: #7a8a9a; font-size: 13px; margin-bottom: 1.5rem; line-height: 1.6; }
+
+.btn-hack {
+  background: linear-gradient(90deg, #00ff88, #00ccff);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+  width: 100%;
+}
+
+.btn-hack:hover { opacity: 0.9; transform: scale(1.02); }
+.btn-hack:active { transform: scale(0.98); }
+
+.secure-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,255,136,0.08);
+  border: 1px solid rgba(0,255,136,0.3);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+  color: #00ff88;
+  margin-bottom: 1.5rem;
+}
+
+.dot { width: 6px; height: 6px; border-radius: 50%; background: #00ff88; display: inline-block; animation: blink 1.2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+#hack-screen {
+  display: none;
+  min-height: 100vh;
+  background: #000;
+  font-family: 'Courier New', monospace;
+  color: #00ff00;
+  padding: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #003300;
+}
+
+.terminal-header span { font-size: 12px; color: #005500; }
+.dot-r { width: 10px; height: 10px; border-radius: 50%; background: #ff5555; display: inline-block; }
+.dot-y { width: 10px; height: 10px; border-radius: 50%; background: #ffaa00; display: inline-block; }
+.dot-g2 { width: 10px; height: 10px; border-radius: 50%; background: #55ff55; display: inline-block; }
+
+#log { font-size: 12px; line-height: 1.8; }
+.line { display: block; animation: fadein 0.1s ease; }
+@keyframes fadein { from{opacity:0} to{opacity:1} }
+
+.red { color: #ff4444; }
+.yellow { color: #ffcc00; }
+.white { color: #ffffff; }
+.cyan { color: #00ffff; }
+.orange { color: #ff8800; }
+
+.progress-bar {
+  height: 14px;
+  background: #003300;
+  border-radius: 2px;
+  margin: 4px 0;
+  overflow: hidden;
+  border: 1px solid #005500;
+}
+
+.progress-fill { height: 100%; background: #00ff00; width: 0%; transition: width 0.08s linear; }
+
+.skull {
+  text-align: center;
+  font-size: 60px;
+  margin: 1rem 0;
+  animation: shake 0.5s infinite;
+  color: #ff0000;
+}
+
+@keyframes shake {
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-4px) rotate(-2deg)}
+  75%{transform:translateX(4px) rotate(2deg)}
+}
+
+.warning-box {
+  border: 2px solid #ff0000;
+  background: rgba(255,0,0,0.1);
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 1rem 0;
+  text-align: center;
+  animation: flash-border 0.8s infinite;
+}
+
+@keyframes flash-border {
+  0%,100%{border-color:#ff0000}
+  50%{border-color:#ff8800}
+}
+
+.warning-box .big-text {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ff0000;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.warning-box .sub { font-size: 12px; color: #ff8800; }
+
+.reveal-btn {
+  background: transparent;
+  border: 2px solid #00ff88;
+  color: #00ff88;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  padding: 12px 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 1.5rem auto;
+  display: block;
+  width: fit-content;
+  animation: pulse-btn 1.5s infinite;
+}
+
+@keyframes pulse-btn {
+  0%,100%{box-shadow:0 0 0 0 rgba(0,255,136,0.3)}
+  50%{box-shadow:0 0 0 8px rgba(0,255,136,0)}
+}
+
+.reveal-btn:hover { background: rgba(0,255,136,0.1); }
+
+#matrix {
+  position: absolute;
+  top: 0; left: 0;
+  opacity: 0.07;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<div id="landing">
+  <div class="logo-area">
+    <h1>🔒 SecureVault Pro</h1>
+    <p>Advanced Cybersecurity Suite v4.2.1</p>
+  </div>
+  <div class="card-box">
+    <div class="secure-badge">
+      <span class="dot"></span>
+      All systems operational
+    </div>
+    <h2>System Diagnostic Tool</h2>
+    <p>Run a full network security scan to check your device for vulnerabilities, threats, and unauthorized access attempts.</p>
+    <button class="btn-hack" onclick="startHack()">➤ اضغط هنا</button>
+  </div>
+</div>
+
+<div id="hack-screen">
+  <canvas id="matrix"></canvas>
+  <div class="terminal-header">
+    <span class="dot-r"></span>
+    <span class="dot-y"></span>
+    <span class="dot-g2"></span>
+    <span style="margin-left:8px;">root@securevault — bash — 80x24</span>
+  </div>
+  <div id="log"></div>
+</div>
+
+<script>
+function startHack() {
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('hack-screen').style.display = 'block';
+  startMatrix();
+  runSequence();
+}
+
+function addLine(text, cls, delay) {
+  return new Promise(res => {
+    setTimeout(() => {
+      const log = document.getElementById('log');
+      const span = document.createElement('span');
+      span.className = 'line ' + (cls || '');
+      span.innerHTML = text;
+      log.appendChild(span);
+      log.scrollTop = log.scrollHeight;
+      res();
+    }, delay);
+  });
+}
+
+function addProgress(label, delay) {
+  return new Promise(res => {
+    setTimeout(() => {
+      const log = document.getElementById('log');
+      const wrap = document.createElement('div');
+      const id = 'pf_' + Date.now();
+      wrap.innerHTML = '<span class="line cyan">' + label + '</span><div class="progress-bar"><div class="progress-fill" id="' + id + '"></div></div>';
+      log.appendChild(wrap);
+      const fill = document.getElementById(id);
+      let w = 0;
+      const iv = setInterval(() => {
+        w += Math.random() * 12 + 3;
+        if (w >= 100) { w = 100; clearInterval(iv); res(); }
+        fill.style.width = w + '%';
+      }, 60);
+    }, delay);
+  });
+}
+
+async function runSequence() {
+  let d = 0;
+  const q = (t, c, extra) => { d += extra || 200; return addLine(t, c, d); };
+
+  await q('[*] Initializing SecureVault diagnostic engine...', 'cyan', 0);
+  await q('[*] Loading kernel modules...', '', 100);
+  await addProgress('[>] Module load progress:', 300);
+  await q('[+] Kernel modules: OK', 'white', 100);
+  await q('', '', 50);
+
+  await q('[*] Scanning active network interfaces...', 'cyan');
+  await q('&nbsp;&nbsp;&nbsp;&nbsp;eth0: 192.168.1.107 &nbsp; [ACTIVE]', 'white');
+  await q('&nbsp;&nbsp;&nbsp;&nbsp;wlan0: 10.0.0.42 &nbsp;&nbsp;&nbsp; [ACTIVE]', 'white');
+  await q('&nbsp;&nbsp;&nbsp;&nbsp;lo: 127.0.0.1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; [LOOPBACK]', '');
+  await q('', '', 50);
+
+  await q('[*] Probing open ports...', 'cyan');
+  await addProgress('[>] Port scan progress:', 200);
+  await q('[!] WARNING: Port 22 (SSH) — exposed', 'yellow');
+  await q('[!] WARNING: Port 3389 (RDP) — exposed', 'yellow');
+  await q('[!] WARNING: Port 8080 — unusual traffic detected', 'yellow');
+  await q('', '', 50);
+
+  await q('[*] Checking for known threat signatures...', 'cyan');
+  await addProgress('[>] Signature DB scan:', 200);
+  await q('[!!] ALERT: Suspicious process detected — PID 4821', 'red');
+  await q('[!!] ALERT: Unauthorized DNS lookup — external C2 server', 'red');
+  await q('[!!] ALERT: ARP cache poisoning attempt detected!', 'red');
+  await q('', '', 50);
+
+  await q('[*] Attempting reverse trace...', 'cyan');
+  await addProgress('[>] Trace routing:', 300);
+  await q('&nbsp;&nbsp;&nbsp;&nbsp;Hop 1: 192.168.1.1 &nbsp; [LOCAL GW]', 'white');
+  await q('&nbsp;&nbsp;&nbsp;&nbsp;Hop 2: 78.41.22.154 &nbsp; [ISP]', 'white');
+  await q('&nbsp;&nbsp;&nbsp;&nbsp;Hop 3: 185.220.101.x &nbsp; [TOR EXIT NODE]', 'red');
+  await q('&nbsp;&nbsp;&nbsp;&nbsp;Hop 4: ??? — IDENTITY MASKED', 'red');
+  await q('', '', 50);
+
+  await q('[*] Extracting system credentials cache...', 'cyan');
+  await addProgress('[>] Credential dump:', 400);
+  await q('&nbsp;&nbsp;&nbsp;&nbsp;[FOUND] Browser saved passwords: 47 entries', 'orange');
+  await q('&nbsp;&nbsp;&nbsp;&nbsp;[FOUND] Session cookies: 12 active', 'orange');
+  await q('&nbsp;&nbsp;&nbsp;&nbsp;[FOUND] WiFi keys: 8 networks stored', 'orange');
+  await q('', '', 100);
+
+  await q('[*] Uploading data to remote server...', 'red');
+  await addProgress('[>] Exfiltration progress:', 600);
+
+  d += 300;
+  setTimeout(() => {
+    const log = document.getElementById('log');
+
+    const skull = document.createElement('div');
+    skull.className = 'skull';
+    skull.innerHTML = '☠️';
+    log.appendChild(skull);
+
+    const box = document.createElement('div');
+    box.className = 'warning-box';
+    box.innerHTML = '<span class="big-text">⚠ تم اختراق جهازك ⚠</span><span class="sub">All data transferred to remote server — IP: 185.220.101.47</span>';
+    log.appendChild(box);
+
+    const btn = document.createElement('button');
+    btn.className = 'reveal-btn';
+    btn.innerHTML = 'هههههههه';
+    btn.onclick = revealPrank;
+    log.appendChild(btn);
+
+    log.scrollTop = log.scrollHeight;
+  }, d);
+}
+
+function revealPrank() {
+  document.getElementById('hack-screen').style.display = 'none';
+  const landing = document.getElementById('landing');
+  landing.style.display = 'flex';
+  landing.innerHTML = '<div style="text-align:center; padding:2rem;"><div style="font-size:70px; margin-bottom:1rem;">😂😂😂</div><h2 style="color:#fff; font-size:26px; margin-bottom:1rem; font-family: Arial;">مقلب والله!</h2><p style="color:#7a8a9a; font-size:15px; line-height:1.8; font-family: Arial;">ما تهكرت ولا شي<br>كل شي كان وهمي بس عشان نضحك عليك 😂</p></div>';
+}
+
+function startMatrix() {
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const cols = Math.floor(canvas.width / 14);
+  const drops = Array(cols).fill(0);
+  setInterval(() => {
+    ctx.fillStyle = 'rgba(0,0,0,0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#00ff00';
+    ctx.font = '12px Courier New';
+    drops.forEach((y, i) => {
+      const char = String.fromCharCode(0x30A0 + Math.random() * 96);
+      ctx.fillText(char, i * 14, y * 14);
+      if (y * 14 > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      else drops[i]++;
+    });
+  }, 45);
+}
+</script>
+</body>
+</html>
